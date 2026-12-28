@@ -1,4 +1,4 @@
-const V="park-1",CORE=["./","leaflet.js","leaflet.css","manifest.webmanifest","icon-192.png"];
+const V="park-2",CORE=["./","leaflet.js","leaflet-rotate.js","leaflet.css","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("park-")&&x!==V&&x!=="park-tiles").map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
